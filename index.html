@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATELIER MAISON — Spaces That Feel Like Home</title>
+  <meta name="claude:search" content="A cinematic luxury interior design studio website. Scrolling plays a film that walks from a villa exterior into an empty living room and furnishes it step by step: walls, lighting, rug, furniture, decor. Warm ivory and walnut editorial layout with philosophy, services, projects, process and consultation sections.">
+  <meta name="description" content="ATELIER MAISON is a premium residential interior design studio. Architecture, craftsmanship and considered details — spaces that feel like home.">
+  <meta name="theme-color" content="#171614">
+  <meta property="og:title" content="ATELIER MAISON — Spaces That Feel Like Home">
+  <meta property="og:description" content="A premium residential interior design studio.">
+  <meta property="og:image" content="assets/images/final-interior.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171614'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23D8C7B2' text-anchor='middle'%3EAM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/images/posters/exterior-to-interior.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#approach">Skip the film</a>
+
+  <!-- Preloader -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__brand">ATELIER <span>MAISON</span></p>
+      <div class="loader__bar" aria-hidden="true"><span id="loaderBar"></span></div>
+      <p class="loader__label"><span class="sr-only">Loading the experience, </span><span id="loaderPct">0</span>%</p>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+  <div class="page-progress" aria-hidden="true"><span id="pageProgress"></span></div>
+
+  <!-- Header -->
+  <header class="site-header" id="header">
+    <a class="brand" href="#home" aria-label="ATELIER MAISON — back to the top">ATELIER <span>MAISON</span></a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#home" data-nav="home">Home</a></li>
+        <li><a href="#projects" data-nav="projects">Projects</a></li>
+        <li><a href="#approach" data-nav="approach">Our Approach</a></li>
+        <li><a href="#services" data-nav="services">Services</a></li>
+        <li><a href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#contact"><span>Book a Consultation</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <nav class="drawer__nav" aria-label="Mobile">
+      <ol>
+        <li><a href="#home"><small>01</small>Home</a></li>
+        <li><a href="#projects"><small>02</small>Projects</a></li>
+        <li><a href="#approach"><small>03</small>Our Approach</a></li>
+        <li><a href="#services"><small>04</small>Services</a></li>
+        <li><a href="#contact"><small>05</small>Contact</a></li>
+      </ol>
+    </nav>
+    <div class="drawer__foot">
+      <a class="btn btn--light" href="#contact">Book a Consultation</a>
+      <p>Spaces That Feel Like Home.</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ CINEMATIC HERO ============ -->
+    <section class="hero" id="home" aria-label="A cinematic interior transformation">
+      <h1 class="sr-only">ATELIER MAISON — Spaces That Feel Like Home</h1>
+      <div class="stage" id="stage">
+        <div class="stage__media" id="stageMedia">
+          <img class="stage__poster" id="stagePoster" src="assets/images/posters/exterior-to-interior.jpg" alt="" width="1600" height="900" fetchpriority="high">
+          <!-- Video layers are created by script.js from the scene config -->
+          <div class="stage__layers" id="stageLayers"></div>
+          <canvas class="stage__canvas" id="stageCanvas" aria-hidden="true"></canvas>
+          <div class="stage__vignette" aria-hidden="true"></div>
+          <div class="stage__scrim stage__scrim--left" aria-hidden="true"></div>
+          <div class="stage__scrim stage__scrim--right" aria-hidden="true"></div>
+          <div class="stage__grain" aria-hidden="true"></div>
+        </div>
+
+        <div class="chapters" id="chapters">
+          <article class="chapter chapter--left" data-from="0:-1" data-to="0:0.40">
+            <p class="eyebrow">A New Perspective</p>
+            <h2 class="chapter__title">Every beautiful space begins with a vision.</h2>
+            <p class="chapter__body">Discover the art of transforming architecture into extraordinary living experiences.</p>
+          </article>
+          <article class="chapter chapter--right" data-from="0:0.80" data-to="1:0.26">
+            <p class="eyebrow">The Beginning</p>
+            <h2 class="chapter__title">An empty space. Endless possibilities.</h2>
+            <p class="chapter__body">Every detail begins with a thoughtful design vision.</p>
+          </article>
+          <article class="chapter chapter--left" data-from="1:0.40" data-to="2:0.16">
+            <p class="eyebrow">The Foundation</p>
+            <h2 class="chapter__title">Where texture meets timeless elegance.</h2>
+            <p class="chapter__body">Carefully selected finishes create the foundation of a beautiful interior.</p>
+          </article>
+          <article class="chapter chapter--right" data-from="2:0.28" data-to="2:0.98">
+            <p class="eyebrow">The Atmosphere</p>
+            <h2 class="chapter__title">Light changes everything.</h2>
+            <p class="chapter__body">Architectural lighting brings depth, warmth and character into every corner.</p>
+          </article>
+          <article class="chapter chapter--left" data-from="3:0.08" data-to="3:0.98">
+            <p class="eyebrow">The Details</p>
+            <h2 class="chapter__title">Comfort begins beneath your feet.</h2>
+            <p class="chapter__body">Natural textures and carefully selected materials bring balance to the space.</p>
+          </article>
+          <article class="chapter chapter--right" data-from="4:0.08" data-to="4:0.98">
+            <p class="eyebrow">The Composition</p>
+            <h2 class="chapter__title">Every piece finds its place.</h2>
+            <p class="chapter__body">Thoughtfully selected furniture transforms an empty room into a living experience.</p>
+          </article>
+          <article class="chapter chapter--left" data-from="5:0.08" data-to="5:0.98">
+            <p class="eyebrow">The Personal Touch</p>
+            <h2 class="chapter__title">Details make a house feel like home.</h2>
+            <p class="chapter__body">Art, materials and carefully curated accessories bring personality into every space.</p>
+          </article>
+          <article class="chapter chapter--left chapter--final" data-from="6:0.14" data-to="6:1.0">
+            <p class="eyebrow">The Final Reveal</p>
+            <h2 class="chapter__title">A space that feels entirely yours.</h2>
+            <p class="chapter__body">Designed with intention. Created to be lived in.</p>
+          </article>
+        </div>
+
+        <!-- Chapter index + film progress -->
+        <div class="film-index" aria-hidden="true">
+          <span class="film-index__num" id="filmNum">01</span>
+          <span class="film-index__sep"></span>
+          <span class="film-index__total">08</span>
+          <span class="film-index__label" id="filmLabel">The Arrival</span>
+        </div>
+        <div class="film-rail" aria-hidden="true">
+          <span class="film-rail__fill" id="filmRail"></span>
+          <ol class="film-rail__ticks" id="filmTicks"></ol>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+          <span>Scroll to enter</span>
+          <i></i>
+        </div>
+        <a class="skip-film" href="#approach">Skip the film</a>
+
+        <div class="stage__fade" id="stageFade" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ PHILOSOPHY ============ -->
+    <section class="section philosophy" id="approach" aria-labelledby="philosophy-title">
+      <div class="container philosophy__grid">
+        <div class="philosophy__text">
+          <p class="eyebrow eyebrow--dark" data-reveal>Our Philosophy</p>
+          <h2 class="display" id="philosophy-title" data-reveal>Beyond beautiful<br><em>spaces.</em></h2>
+          <p class="lead" data-reveal>We believe exceptional interiors are created through a balance of thoughtful architecture, refined materials and personal expression.</p>
+          <figure class="philosophy__aside" data-reveal>
+            <div class="philosophy__thumb media-frame">
+              <img src="assets/images/philosophy-detail.jpg" alt="Layered linen cushions on a soft ivory sofa beside a textured rug" width="900" height="619" loading="lazy" decoding="async">
+            </div>
+            <blockquote class="philosophy__quote">
+              <p>“Good design is not simply seen. It is experienced.”</p>
+            </blockquote>
+          </figure>
+        </div>
+        <figure class="philosophy__image media-frame media-frame--tall" data-clip-reveal>
+          <img src="assets/images/philosophy.jpg" alt="A sculpted olive tree, walnut floating console and ceramic vessels beneath a large textured artwork" width="1200" height="1595" loading="lazy" decoding="async" data-parallax="0.12">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--dark" data-reveal>What We Create</p>
+          <h2 class="display" id="services-title" data-reveal>Considered design.<br><em>Exceptional living.</em></h2>
+        </header>
+        <div class="services__grid">
+          <article class="service" data-reveal>
+            <a class="service__link" href="#contact" data-cursor="view" aria-label="Residential Interior Design — enquire">
+              <figure class="service__media media-frame">
+                <img src="assets/images/service-residential.jpg" alt="A curved bouclé sofa and sculptural lounge chairs around a walnut coffee table" width="1100" height="1374" loading="lazy" decoding="async">
+              </figure>
+              <div class="service__meta">
+                <span class="service__num">01</span>
+                <h3 class="service__title">Residential Interior Design</h3>
+                <p class="service__desc">Personalised interior spaces designed around your lifestyle, personality and aspirations.</p>
+                <span class="text-link">Discover</span>
+              </div>
+            </a>
+          </article>
+          <article class="service" data-reveal>
+            <a class="service__link" href="#contact" data-cursor="view" aria-label="Architectural Planning — enquire">
+              <figure class="service__media media-frame">
+                <img src="assets/images/service-planning.jpg" alt="An empty double-height living room with stone columns and floor-to-ceiling glazing" width="1100" height="1375" loading="lazy" decoding="async">
+              </figure>
+              <div class="service__meta">
+                <span class="service__num">02</span>
+                <h3 class="service__title">Architectural Planning</h3>
+                <p class="service__desc">Thoughtful spatial planning that balances architectural structure, functionality and beauty.</p>
+                <span class="text-link">Discover</span>
+              </div>
+            </a>
+          </article>
+          <article class="service" data-reveal>
+            <a class="service__link" href="#contact" data-cursor="view" aria-label="Furniture and Styling — enquire">
+              <figure class="service__media media-frame">
+                <img src="assets/images/service-styling.jpg" alt="Styled living area with draped throw, ceramic bowl and stacked coffee-table books" width="1100" height="1255" loading="lazy" decoding="async">
+              </figure>
+              <div class="service__meta">
+                <span class="service__num">03</span>
+                <h3 class="service__title">Furniture &amp; Styling</h3>
+                <p class="service__desc">Carefully curated furniture, materials and decorative elements that bring every space together.</p>
+                <span class="text-link">Discover</span>
+              </div>
+            </a>
+          </article>
+          <article class="service" data-reveal>
+            <a class="service__link" href="#contact" data-cursor="view" aria-label="Lighting and Material Selection — enquire">
+              <figure class="service__media media-frame">
+                <img src="assets/images/service-lighting.jpg" alt="Warm cove lighting and recessed spotlights over a plaster fireplace wall" width="1100" height="1375" loading="lazy" decoding="async">
+              </figure>
+              <div class="service__meta">
+                <span class="service__num">04</span>
+                <h3 class="service__title">Lighting &amp; Material Selection</h3>
+                <p class="service__desc">Sophisticated material palettes and lighting concepts that create atmosphere and depth.</p>
+                <span class="text-link">Discover</span>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow eyebrow--dark" data-reveal>Selected Work</p>
+            <h2 class="display" id="projects-title" data-reveal>Spaces with<br><em>a story.</em></h2>
+          </div>
+          <p class="lead section-head__aside" data-reveal>A collection of thoughtfully designed interiors, each with its own identity.</p>
+        </header>
+
+        <div class="projects__grid">
+          <article class="project project--a" data-reveal>
+            <a href="#contact" class="project__link" data-cursor="view" aria-label="The Modern Residence — contemporary residential">
+              <figure class="project__media media-frame" data-clip-reveal>
+                <img src="assets/images/project-modern-residence.jpg" alt="Sunlit contemporary living room with sheer curtains, a woven lounge chair and natural textures" width="1300" height="1462" loading="lazy" decoding="async">
+                <figcaption class="project__tag">Contemporary Residential</figcaption>
+              </figure>
+              <div class="project__meta">
+                <span class="project__num">01</span>
+                <div>
+                  <h3 class="project__title">The Modern Residence</h3>
+                  <p class="project__desc">A warm minimalist residence with natural textures and sculptural furniture.</p>
+                </div>
+              </div>
+            </a>
+          </article>
+          <article class="project project--b" data-reveal>
+            <a href="#contact" class="project__link" data-cursor="view" aria-label="The Quiet Retreat — luxury villa">
+              <figure class="project__media media-frame" data-clip-reveal>
+                <img src="assets/images/project-quiet-retreat.jpg" alt="Entrance of a modern stone and glass villa framed by sculpted gardens" width="1300" height="1462" loading="lazy" decoding="async">
+                <figcaption class="project__tag">Luxury Villa</figcaption>
+              </figure>
+              <div class="project__meta">
+                <span class="project__num">02</span>
+                <div>
+                  <h3 class="project__title">The Quiet Retreat</h3>
+                  <p class="project__desc">A refined living environment combining natural stone, walnut finishes and soft ambient lighting.</p>
+                </div>
+              </div>
+            </a>
+          </article>
+          <article class="project project--c" data-reveal>
+            <a href="#contact" class="project__link" data-cursor="view" aria-label="The Art of Living — modern classic">
+              <figure class="project__media media-frame" data-clip-reveal>
+                <img src="assets/images/project-art-of-living.jpg" alt="Fireplace wall with a bronze sculpture above, curved sofa and walnut coffee table" width="1300" height="1515" loading="lazy" decoding="async">
+                <figcaption class="project__tag">Modern Classic</figcaption>
+              </figure>
+              <div class="project__meta">
+                <span class="project__num">03</span>
+                <div>
+                  <h3 class="project__title">The Art of Living</h3>
+                  <p class="project__desc">A timeless interior composition with premium materials and carefully curated details.</p>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow eyebrow--dark" data-reveal>The Journey</p>
+          <h2 class="display" id="process-title" data-reveal>From first thought<br><em>to final detail.</em></h2>
+        </header>
+        <div class="timeline" id="timeline">
+          <div class="timeline__line" aria-hidden="true"><span id="timelineFill"></span></div>
+          <ol class="timeline__steps">
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">01</span>
+              <h3 class="step__title">Discover</h3>
+              <p class="step__text">We understand your vision, lifestyle and requirements.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">02</span>
+              <h3 class="step__title">Concept</h3>
+              <p class="step__text">We develop the spatial direction, material palette and design language.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">03</span>
+              <h3 class="step__title">Create</h3>
+              <p class="step__text">We bring the concept to life through careful execution and coordination.</p>
+            </li>
+            <li class="step" data-reveal>
+              <span class="step__dot" aria-hidden="true"></span>
+              <span class="step__num">04</span>
+              <h3 class="step__title">Complete</h3>
+              <p class="step__text">We refine the finishing details and deliver a space ready to be experienced.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIGNATURE ============ -->
+    <section class="signature" id="signature" aria-labelledby="signature-title">
+      <div class="signature__media">
+        <img src="assets/images/final-interior.jpg" alt="The completed living room: curved sofa, sculptural chairs, walnut tables and a bronze sculpture above the fireplace in warm evening light" width="2400" height="1340" loading="lazy" decoding="async" data-parallax="0.14">
+      </div>
+      <div class="signature__content container">
+        <p class="eyebrow" data-reveal>The Art of Living</p>
+        <h2 class="display display--light" id="signature-title" data-reveal>Designed<br><em>around you.</em></h2>
+        <p class="lead lead--light" data-reveal>A thoughtful combination of architecture, craftsmanship and considered details.</p>
+        <a class="btn btn--light" href="#projects" data-reveal>Explore Our Work</a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" id="contact" aria-labelledby="cta-title">
+      <div class="container cta__inner">
+        <p class="eyebrow eyebrow--gold" data-reveal>Let’s Create Something Beautiful</p>
+        <h2 class="display display--light cta__title" id="cta-title" data-reveal>Your space deserves<br><em>a thoughtful beginning.</em></h2>
+        <p class="lead lead--light cta__text" data-reveal>Tell us about your vision. Let’s create an interior that reflects the way you want to live.</p>
+        <div class="cta__actions" data-reveal>
+          <a class="btn btn--gold" href="mailto:studio@ateliermaison.example?subject=Consultation%20request">Book a Consultation</a>
+          <a class="text-link text-link--light" href="mailto:studio@ateliermaison.example">Contact Our Studio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <p class="footer__logo">ATELIER <span>MAISON</span></p>
+          <p class="footer__tagline">Spaces That Feel Like Home.</p>
+        </div>
+        <nav class="footer__col" aria-label="Footer">
+          <p class="footer__head">Studio</p>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#approach">Our Approach</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col">
+          <p class="footer__head">Follow</p>
+          <ul>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer__statement" aria-label="Thoughtfully designed. Beautifully lived."><span class="w"><span>Thoughtfully</span></span> <span class="w"><span>designed.</span></span> <em><span class="w"><span>Beautifully</span></span> <span class="w"><span>lived.</span></span></em></p>
+      <div class="footer__art" id="footerArt">
+        <svg class="footer__art-svg" viewBox="80 20 1040 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><defs><linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9C98F" stop-opacity=".55"/><stop offset="1" stop-color="#B49A72" stop-opacity=".18"/></linearGradient></defs><g class="footer__glow"><rect class="glow" x="314" y="76" width="232" height="60"/><rect class="glow" x="314" y="160" width="232" height="86"/><rect class="glow" x="654" y="118" width="250" height="128"/><rect class="glow" x="610" y="170" width="26" height="80"/></g><g class="footer__lines"><line class="draw" pathLength="1" x1="0" y1="250" x2="1200" y2="250"/><path class="draw" pathLength="1" d="M262 58 H668"/><path class="draw" pathLength="1" d="M262 64 H668"/><path class="draw" pathLength="1" d="M612 98 H938"/><path class="draw" pathLength="1" d="M612 104 H938"/><path class="draw" pathLength="1" d="M300 146 H612"/><rect class="draw" pathLength="1" x="300" y="64" width="312" height="186"/><rect class="draw" pathLength="1" x="640" y="104" width="280" height="146"/><rect class="draw" pathLength="1" x="560" y="40" width="44" height="210"/><line class="draw thin" pathLength="1" x1="560" y1="58" x2="604" y2="58"/><line class="draw thin" pathLength="1" x1="560" y1="76" x2="604" y2="76"/><line class="draw thin" pathLength="1" x1="560" y1="94" x2="604" y2="94"/><line class="draw thin" pathLength="1" x1="560" y1="112" x2="604" y2="112"/><line class="draw thin" pathLength="1" x1="560" y1="130" x2="604" y2="130"/><line class="draw thin" pathLength="1" x1="560" y1="148" x2="604" y2="148"/><line class="draw thin" pathLength="1" x1="560" y1="166" x2="604" y2="166"/><line class="draw thin" pathLength="1" x1="560" y1="184" x2="604" y2="184"/><line class="draw thin" pathLength="1" x1="560" y1="202" x2="604" y2="202"/><line class="draw thin" pathLength="1" x1="560" y1="220" x2="604" y2="220"/><line class="draw thin" pathLength="1" x1="560" y1="238" x2="604" y2="238"/><line class="draw thin" pathLength="1" x1="590" y1="40" x2="590" y2="58"/><line class="draw thin" pathLength="1" x1="575" y1="58" x2="575" y2="76"/><line class="draw thin" pathLength="1" x1="590" y1="76" x2="590" y2="94"/><line class="draw thin" pathLength="1" x1="575" y1="94" x2="575" y2="112"/><line class="draw thin" pathLength="1" x1="590" y1="112" x2="590" y2="130"/><line class="draw thin" pathLength="1" x1="575" y1="130" x2="575" y2="148"/><line class="draw thin" pathLength="1" x1="590" y1="148" x2="590" y2="166"/><line class="draw thin" pathLength="1" x1="575" y1="166" x2="575" y2="184"/><line class="draw thin" pathLength="1" x1="590" y1="184" x2="590" y2="202"/><line class="draw thin" pathLength="1" x1="575" y1="202" x2="575" y2="220"/><line class="draw thin" pathLength="1" x1="590" y1="220" x2="590" y2="238"/><line class="draw thin" pathLength="1" x1="575" y1="238" x2="575" y2="250"/><rect class="draw" pathLength="1" x="314" y="76" width="232" height="60"/><line class="draw thin" pathLength="1" x1="372.0" y1="76" x2="372.0" y2="136"/><line class="draw thin" pathLength="1" x1="430.0" y1="76" x2="430.0" y2="136"/><line class="draw thin" pathLength="1" x1="488.0" y1="76" x2="488.0" y2="136"/><rect class="draw" pathLength="1" x="314" y="160" width="232" height="86"/><line class="draw thin" pathLength="1" x1="372.0" y1="160" x2="372.0" y2="246"/><line class="draw thin" pathLength="1" x1="430.0" y1="160" x2="430.0" y2="246"/><line class="draw thin" pathLength="1" x1="488.0" y1="160" x2="488.0" y2="246"/><rect class="draw" pathLength="1" x="654" y="118" width="250" height="128"/><line class="draw thin" pathLength="1" x1="716.5" y1="118" x2="716.5" y2="246"/><line class="draw thin" pathLength="1" x1="779.0" y1="118" x2="779.0" y2="246"/><line class="draw thin" pathLength="1" x1="841.5" y1="118" x2="841.5" y2="246"/><rect class="draw" pathLength="1" x="610" y="170" width="26" height="80"/><line class="draw thin" pathLength="1" x1="654" y1="112" x2="904" y2="112"/><path class="draw" pathLength="1" d="M572 250 v6 h96 v-6"/><path class="draw" pathLength="1" d="M560 256 v6 h120 v-6"/><path class="draw" pathLength="1" d="M188 250 C186 210 192 180 190 150"/><circle class="draw" pathLength="1" cx="190" cy="132" r="26"/><circle class="draw" pathLength="1" cx="166" cy="150" r="18"/><circle class="draw" pathLength="1" cx="214" cy="152" r="20"/><circle class="draw" pathLength="1" cx="190" cy="104" r="16"/><path class="draw" pathLength="1" d="M120 250 q10 -26 20 0 q10 -26 20 0 q10 -26 20 0"/><path class="draw" pathLength="1" d="M1010 250 C1006 222 1022 206 1016 184"/><path class="draw" pathLength="1" d="M1016 184 C1000 180 984 186 976 178"/><path class="draw" pathLength="1" d="M1016 196 C1036 192 1052 196 1060 188"/><path class="draw" pathLength="1" d="M952 176 q24 -18 48 0 z"/><path class="draw" pathLength="1" d="M1040 186 q22 -16 44 0 z"/><path class="draw" pathLength="1" d="M992 164 q26 -22 52 0 z"/><path class="draw" pathLength="1" d="M1080 250 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0"/><path class="draw" pathLength="1" d="M230 250 q12 -16 30 -10 q14 2 16 10"/><path class="draw" pathLength="1" d="M940 250 q10 -14 26 -8 q12 2 14 8"/></g></svg>
+        <p class="footer__art-caption">Every home begins as a line on paper.</p>
+      </div>
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> ATELIER MAISON. All rights reserved.</p>
+        <a href="#home" class="footer__top-link">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><style>.loader{display:none}.chapters .chapter:first-child{opacity:1;visibility:visible}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
